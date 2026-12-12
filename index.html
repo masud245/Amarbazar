@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আমার বাজার – সারা বাংলাদেশের সবজির দাম ও কেনাবেচা</title>
+<meta name="description" content="৬৪ জেলার সবজির আজকের দামের রেঞ্জ দেখুন। সরাসরি কৃষক ও বিক্রেতার কাছ থেকে সবজি কিনুন।">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2216%22%20fill=%22%23ee6a1c%22/%3E%3Cpath%20d=%22M32%2051C19%2045%2013%2034%2015%2019c11%200%2019%204%2022%2013%202%206%200%2013-5%2019z%22%20fill=%22%23fff%22/%3E%3Cpath%20d=%22M32%2051c0-11%202-19%2010-27%22%20stroke=%22%23ee6a1c%22%20stroke-width=%223%22%20fill=%22none%22%20stroke-linecap=%22round%22/%3E%3Ccircle%20cx=%2247%22%20cy=%2217%22%20r=%226%22%20fill=%22%2315663a%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0d4a29">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#15663a;--gd:#0d4a29;--gl:#e8f3ec;--o:#ee6a1c;--bg:#f4f6f3;--card:#fff;--tx:#18261c;--mu:#617166;--ln:#e1e7df;--sh:0 1px 2px rgba(16,40,24,.06),0 4px 14px rgba(16,40,24,.05)}
+@media(prefers-color-scheme:dark){:root{--g:#3fae6a;--gd:#0b2517;--gl:#173222;--bg:#101712;--card:#18221b;--tx:#e8efe9;--mu:#98a99c;--ln:#27352b;--sh:none}}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.w{max-width:1200px;margin:auto;padding:0 16px}
+header{background:var(--gd);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top{display:flex;gap:14px;align-items:center;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px}
+.logo a{display:flex;align-items:center;gap:10px;font-size:1.45rem;font-weight:700;text-decoration:none;color:#fff}
+.search{flex:1;min-width:220px;display:flex}
+.search input{flex:1;padding:11px 16px;border:0;border-radius:8px 0 0 8px;background:#fff;color:#18261c;min-width:0}
+.search button{padding:0 20px;border:0;background:var(--o);color:#fff;border-radius:0 8px 8px 0;cursor:pointer;font-weight:600}
+.btn{padding:10px 18px;border-radius:8px;border:1px solid transparent;background:var(--o);color:#fff;cursor:pointer;font-weight:600;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.4)}
+.btn.line{background:transparent;color:var(--g);border-color:var(--g)}
+.btn.g{background:var(--g)}
+.btn.sm{padding:6px 12px;font-size:.86rem}
+.pen{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--g);cursor:pointer;flex:none;padding:0}
+.pen:hover{background:var(--o);border-color:var(--o);color:#fff}
+.pen.a{display:none}
+body.adm .pen.a{display:inline-grid}
+.logo .pen,.hero .pen,footer .pen{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff}
+.hl{display:flex;gap:10px;align-items:flex-start}
+.hl .pen{margin-top:8px}
+.p{position:relative}
+.p>.pen{position:absolute;top:8px;right:8px;z-index:1}
+.cats .pen{align-self:center}
+footer .w{display:flex;gap:10px;align-items:center}
+.kv{padding:14px 16px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.kv b{font-size:1.1rem}
+.btn:disabled{opacity:.6;cursor:wait}
+.acc{display:flex;gap:8px;align-items:center}
+.av{width:34px;height:34px;border-radius:50%;background:var(--o);display:grid;place-items:center;font-weight:700;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.hero{background:linear-gradient(120deg,var(--gd),#1d7a46);color:#fff}
+.hero .w{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;padding-top:34px;padding-bottom:34px;align-items:center}
+.hero h1{font-size:clamp(1.55rem,3.4vw,2.3rem);line-height:1.25;margin-bottom:10px}
+.hero p{opacity:.88;max-width:52ch;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 10px;text-align:center}
+.st b{display:block;font-size:1.6rem}
+.st span{font-size:.82rem;opacity:.85}
+.filters{background:var(--card);border:1px solid var(--ln);border-radius:12px;box-shadow:var(--sh);padding:14px;margin-top:-22px;position:relative;display:flex;gap:12px;flex-wrap:wrap}
+label.fl{display:flex;flex-direction:column;font-size:.8rem;color:var(--mu);flex:1;min-width:160px}
+input,select,textarea{padding:10px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);margin-top:4px;width:100%;font:inherit}
+textarea{min-height:92px;resize:vertical}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px}
+.cat{white-space:nowrap;padding:8px 16px;border-radius:999px;border:1px solid var(--ln);background:var(--card);cursor:pointer;font-weight:500}
+.cat.on{background:var(--g);border-color:var(--g);color:#fff}
+.sec{display:flex;justify-content:space-between;align-items:end;margin:26px 0 10px;gap:10px;flex-wrap:wrap}
+h2{font-size:1.25rem}
+.sub{color:var(--mu);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;box-shadow:var(--sh)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:460px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--ln)}
+tr:last-child td{border-bottom:0}
+th{font-size:.82rem;color:var(--mu);font-weight:600;background:var(--bg)}
+.rg{font-weight:700;color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.p{display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.p:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(16,40,24,.12)}
+.ph{height:118px;display:grid;place-items:center;font-size:3.3rem;background:linear-gradient(135deg,var(--gl),#fbf3df)}
+.pb{padding:12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.pn{font-weight:600;font-size:1.05rem}
+.pp{font-size:1.3rem;font-weight:700;color:var(--o)}
+.pp small{font-size:.8rem;color:var(--mu);font-weight:400}
+.m{font-size:.83rem;color:var(--mu)}
+.tag{display:inline-block;font-size:.72rem;background:var(--gl);color:var(--g);padding:1px 8px;border-radius:999px;font-weight:600;align-self:flex-start}
+.pb .btn{margin-top:auto}
+.pb .m+.btn{margin-top:10px}
+.empty{padding:34px;text-align:center;color:var(--mu)}
+dialog{border:0;border-radius:14px;padding:0;width:min(460px,94vw);background:var(--card);color:var(--tx);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog.wide{width:min(720px,96vw)}
+dialog::backdrop{background:rgba(8,20,12,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--ln);font-weight:700;font-size:1.05rem}
+.dh button{background:none;border:0;font-size:1.5rem;cursor:pointer;line-height:1}
+.f{padding:16px 18px;display:flex;flex-direction:column;gap:11px;max-height:78vh;overflow:auto}
+.f label{display:flex;flex-direction:column;font-size:.85rem;color:var(--mu)}
+.sum{background:var(--bg);border-radius:10px;padding:12px;font-size:.93rem}
+.sum div{display:flex;justify-content:space-between;padding:2px 0}
+.sum .t{font-weight:700;border-top:1px dashed var(--ln);margin-top:5px;padding-top:7px;font-size:1.05rem}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;border:1px solid var(--ln);border-radius:10px;background:var(--card);cursor:pointer;font-weight:600;width:100%}
+.gbtn:hover{background:var(--bg)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gd);color:#fff;padding:11px 20px;border-radius:10px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.toast.e{background:#b3261e}
+.bdg{padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:600;background:var(--gl);color:var(--g)}
+footer{margin-top:40px;background:var(--gd);color:#cfe3d5;padding:26px 0;font-size:.9rem}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.logo a{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w top">
+<div class="logo"><a href="/" aria-label="হোম"><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ee6a1c"/><path d="M32 51C19 45 13 34 15 19c11 0 19 4 22 13 2 6 0 13-5 19z" fill="#fff"/><path d="M32 51c0-11 2-19 10-27" stroke="#ee6a1c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="47" cy="17" r="6" fill="#15663a"/></svg><span id="brand">আমার বাজার</span></a><button class="pen a" onclick="editBrand()" aria-label="সম্পাদনা" title="সম্পাদনা"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div>
+<form class="search" id="sf"><input id="q" placeholder="সবজি খুঁজুন, যেমন: আলু, টমেটো" aria-label="সবজি খুঁজুন"><button>খুঁজুন</button></form>
+<div class="acc" id="nav"><button class="btn" onclick="login()">লগইন করুন</button></div>
+</div></header>
+
+<section class="hero"><div class="w">
+<div>
+<div class="hl"><h1 id="heroT">সারা বাংলাদেশের সবজির আজকের দাম, এক জায়গায়</h1><button class="pen a" onclick="editHero()" aria-label="সম্পাদনা" title="সম্পাদনা"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div>
+<p id="heroP">৬৪ জেলার বাজারদর দেখুন। সরাসরি বিক্রেতার কাছ থেকে সবজি অর্ডার করুন। নিজের সবজি বিক্রি করতে লিস্টিং দিন।</p>
+</div>
+<div class="stats"><div class="st"><b id="s1">–</b><span>চালু লিস্টিং</span></div><div class="st"><b id="s2">–</b><span>জেলায় দাম আছে</span></div><div class="st"><b id="s3">–</b><span>ধরনের সবজি</span></div></div>
+</div></section>
+
+<main class="w">
+<div class="filters">
+<label class="fl">জেলা<select id="dist"></select></label>
+<label class="fl">উপজেলা<input id="upz" placeholder="যেমন: কানাইঘাট"></label>
+</div>
+<div class="cats" id="cats"></div>
+
+<div class="sec"><div><h2>আজকের দামের রেঞ্জ</h2><div class="sub" id="rs"></div></div></div>
+<div class="card tw"><table><thead><tr><th>সবজি</th><th>সর্বনিম্ন</th><th>সর্বোচ্চ</th><th>লিস্টিং</th></tr></thead><tbody id="rb"></tbody></table></div>
+
+<div class="sec"><div><h2>বিক্রির জন্য সবজি</h2><div class="sub" id="gs"></div></div></div>
+<div class="grid" id="grid"></div>
+
+</main>
+<footer><div class="w"><span id="foot">আমার বাজার · সবজির দাম ও কেনাবেচা, সারা বাংলাদেশ</span><button class="pen a" onclick="editFoot()" aria-label="সম্পাদনা" title="সম্পাদনা"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div></footer>
+<dialog id="dlg"></dialog>
+<dialog id="dlg2"></dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAYcY_4lbBMeF0-kJZHvQ4_WoSg9AEKvVI",
+  authDomain: "amar-bazar-login.firebaseapp.com",
+  projectId: "amar-bazar-login",
+  storageBucket: "amar-bazar-login.firebasestorage.app",
+  messagingSenderId: "843309529462",
+  appId: "1:843309529462:web:3a2515798e559869fb6257",
+  measurementId: "G-703BGDN98K"
+};
+let AUTH=null;
+try{firebase.initializeApp(firebaseConfig);AUTH=firebase.auth()}catch(e){console.error(e)}
+
+const DIST="ঢাকা,গাজীপুর,নারায়ণগঞ্জ,নরসিংদী,মানিকগঞ্জ,মুন্সিগঞ্জ,কিশোরগঞ্জ,টাঙ্গাইল,ফরিদপুর,গোপালগঞ্জ,মাদারীপুর,রাজবাড়ী,শরীয়তপুর,চট্টগ্রাম,কক্সবাজার,কুমিল্লা,ফেনী,নোয়াখালী,লক্ষ্মীপুর,চাঁদপুর,ব্রাহ্মণবাড়িয়া,খাগড়াছড়ি,রাঙামাটি,বান্দরবান,সিলেট,মৌলভীবাজার,হবিগঞ্জ,সুনামগঞ্জ,রাজশাহী,নাটোর,নওগাঁ,চাঁপাইনবাবগঞ্জ,পাবনা,সিরাজগঞ্জ,বগুড়া,জয়পুরহাট,রংপুর,দিনাজপুর,গাইবান্ধা,কুড়িগ্রাম,লালমনিরহাট,নীলফামারী,পঞ্চগড়,ঠাকুরগাঁও,খুলনা,বাগেরহাট,সাতক্ষীরা,যশোর,নড়াইল,মাগুরা,ঝিনাইদহ,কুষ্টিয়া,চুয়াডাঙ্গা,মেহেরপুর,বরিশাল,ভোলা,ঝালকাঠি,পিরোজপুর,পটুয়াখালী,বরগুনা,ময়মনসিংহ,জামালপুর,শেরপুর,নেত্রকোণা".split(",");
+let CATS={"ফল সবজি":"🍅","কন্দ ও মূল":"🥔","শাক":"🥬","মসলা":"🧅","অন্যান্য":"🥒"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bn=n=>Number(n).toLocaleString("bn-BD",{maximumFractionDigits:2});
+let U=null,ME=null,SET={commission:5,delivery:60},LIST=[],RANGES=[],ORD=[],cat="সব",term="",tm;
+let CONTENT={brand:"আমার বাজার",heroTitle:"সারা বাংলাদেশের সবজির আজকের দাম, এক জায়গায়",heroText:"৬৪ জেলার বাজারদর দেখুন। সরাসরি বিক্রেতার কাছ থেকে সবজি অর্ডার করুন। নিজের সবজি বিক্রি করতে লিস্টিং দিন।",footer:"আমার বাজার · সবজির দাম ও কেনাবেচা, সারা বাংলাদেশ"};
+const PEN='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
+const pen=(fn,a)=>`<button class="pen${a?" a":""}" onclick="${fn}" aria-label="সম্পাদনা" title="সম্পাদনা">${PEN}</button>`;
+const setCats=a=>{CATS=Object.fromEntries(a.map(c=>[c.n,c.e||"🛒"]))};
+function applyContent(){$("#brand").textContent=CONTENT.brand;document.title=CONTENT.brand+" – সারা বাংলাদেশের সবজির দাম ও কেনাবেচা";$("#heroT").textContent=CONTENT.heroTitle;$("#heroP").textContent=CONTENT.heroText;$("#foot").textContent=CONTENT.footer}
+
+function toast(m,e){const t=document.createElement("div");t.className="toast"+(e?" e":"");t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
+function modal(title,html,wide,id){const d=document.getElementById(id||"dlg");d.className=wide?"wide":"";d.innerHTML=`<div class="dh">${title}<button aria-label="বন্ধ করুন" onclick="this.closest('dialog').close()">×</button></div>${html}`;if(!d.open)d.showModal()}
+const modal2=(t,h)=>modal(t,h,0,"dlg2");
+async function api(p,o={}){
+ const h={"Content-Type":"application/json"};
+ if(U)h.Authorization="Bearer "+await U.getIdToken();
+ const r=await fetch("/api"+p,{method:o.method||"GET",headers:h,body:o.body?JSON.stringify(o.body):undefined});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(j.error||"কিছু একটা ভুল হয়েছে");
+ return j;
+}
+
+/* ---------- সাইন ইন (Google) ---------- */
+const G='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 010-9.4l-7.9-6.1a24 24 0 000 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+function login(){
+ modal("লগইন করুন",`<div class="f"><p class="m">আপনার Google অ্যাকাউন্ট দিয়ে এক ক্লিকে লগইন করুন। আলাদা পাসওয়ার্ড লাগবে না।</p><button class="gbtn" onclick="doLogin()">${G} Google দিয়ে লগইন করুন</button></div>`);
+}
+async function doLogin(){
+ if(!AUTH)return toast("লগইন সার্ভিস লোড হয়নি। ইন্টারনেট দেখে পেজ রিফ্রেশ করুন।",1);
+ try{await AUTH.signInWithPopup(new firebase.auth.GoogleAuthProvider());dlg.close()}
+ catch(e){if(e.code!=="auth/popup-closed-by-user")toast("লগইন হয়নি। আবার চেষ্টা করুন।",1)}
+}
+const logout=()=>AUTH&&AUTH.signOut();
+AUTH&&AUTH.onAuthStateChanged(async u=>{
+ U=u;ME=null;
+ if(u){try{ME=await api("/me")}catch{}}
+ document.body.classList.toggle("adm",!!(ME&&ME.admin));nav();render();
+});
+function nav(){
+ $("#nav").innerHTML=U?`${ME&&ME.admin?'<button class="btn ghost" onclick="dash()">অ্যাডমিন</button>':""}<button class="btn" onclick="sell()">বিক্রি করুন</button><button class="btn ghost" onclick="myOrders()">আমার অর্ডার</button><span class="av" title="${esc(U.displayName)}">${U.photoURL?`<img src="${esc(U.photoURL)}" alt="" referrerpolicy="no-referrer">`:esc((U.displayName||"U")[0])}</span><button class="btn ghost" onclick="logout()">বের হন</button>`
+ :`<button class="btn" onclick="login()">লগইন করুন</button>`;
+}
+
+/* ---------- ডেটা লোড ---------- */
+async function load(){
+ const qs=new URLSearchParams({district:$("#dist").value,upazila:$("#upz").value.trim()}).toString();
+ try{[LIST,RANGES]=await Promise.all([api("/listings?"+qs),api("/ranges?"+qs)])}
+ catch(e){toast(e.message,1)}
+ render();
+}
+function render(){
+ $("#cats").innerHTML=["সব",...Object.keys(CATS)].map(c=>`<button class="cat ${c===cat?"on":""}" onclick="cat='${c}';render()">${CATS[c]||"🛒"} ${c}</button>`).join("");
+ const d=$("#dist").value,up=$("#upz").value.trim();
+ $("#rs").textContent=(up?`${d||"সারা দেশ"}, ${up}`:(d||"সারা বাংলাদেশ, ৬৪ জেলা মিলিয়ে"))+" · টাকা প্রতি কেজি";
+ const rg=RANGES.filter(r=>!term||r.name.includes(term)).sort((a,b)=>a.name.localeCompare(b.name,"bn"));
+ $("#rb").innerHTML=rg.length?rg.map(r=>`<tr><td>${esc(r.name)}</td><td class="rg">${bn(r.min)} ৳</td><td class="rg">${bn(r.max)} ৳</td><td class="m">${bn(r.count)}টি</td></tr>`).join(""):`<tr><td colspan="4" class="empty">এই এলাকায় এখনো কোনো দাম নেই। প্রথম লিস্টিংটি আপনিই দিন।</td></tr>`;
+ const l=LIST.filter(p=>(cat==="সব"||p.cat===cat)&&(!term||p.name.includes(term)));
+ $("#gs").textContent=bn(l.length)+"টি লিস্টিং";
+ $("#grid").innerHTML=l.length?l.map(p=>`<div class="card p">${ME&&(ME.admin||p.uid===ME.uid)?pen("editList('"+p.id+"')"):""}<div class="ph" aria-hidden="true">${CATS[p.cat]||"🥒"}</div><div class="pb"><span class="tag">${esc(p.cat)}</span><div class="pn">${esc(p.name)}</div><div class="pp">${bn(p.price)} ৳ <small>/কেজি</small></div><div class="m">${esc(p.district)}, ${esc(p.upazila)}</div><div class="m">স্টক ${bn(p.qty)} কেজি · ${esc(p.seller)}</div><button class="btn g sm" onclick="order('${p.id}')">অর্ডার করুন</button></div></div>`).join(""):`<div class="card empty" style="grid-column:1/-1">কোনো সবজি পাওয়া যায়নি। জেলা বা ক্যাটাগরি বদলে দেখুন।</div>`;
+ $("#s1").textContent=bn(LIST.length);
+ $("#s2").textContent=bn(new Set(LIST.map(p=>p.district)).size);
+ $("#s3").textContent=bn(RANGES.length);
+ applyContent();
+ $("#cats").insertAdjacentHTML("beforeend",pen("editCats()",1));
+}
+
+/* ---------- লিস্টিং ---------- */
+function sell(){
+ if(!U)return login();
+ modal("সবজি লিস্টিং করুন",`<form class="f" onsubmit="addList(event)">
+ <label>ক্যাটাগরি<select name="cat">${Object.keys(CATS).map(c=>`<option>${c}</option>`).join("")}</select></label>
+ <label>সবজির নাম<input name="name" required maxlength="40" placeholder="যেমন: আলু"></label>
+ <label>দাম (টাকা প্রতি কেজি)<input name="price" type="number" min="1" step="0.5" required></label>
+ <label>পরিমাণ (কেজি)<input name="qty" type="number" min="1" required></label>
+ <label>জেলা<select name="district">${DIST.map(d=>`<option>${d}</option>`).join("")}</select></label>
+ <label>উপজেলা<input name="upazila" required maxlength="40" placeholder="যেমন: কানাইঘাট"></label>
+ <label>ফোন নম্বর (ঐচ্ছিক, ক্রেতাকে দেখানো হবে)<input name="phone" inputmode="tel"></label>
+ <button class="btn g">লিস্টিং প্রকাশ করুন</button></form>`);
+}
+async function addList(e){
+ e.preventDefault();const b=e.target.querySelector("button");b.disabled=true;
+ try{await api("/listings",{method:"POST",body:Object.fromEntries(new FormData(e.target))});dlg.close();toast("লিস্টিং প্রকাশ হয়েছে");load()}
+ catch(x){toast(x.message,1);b.disabled=false}
+}
+
+/* ---------- অর্ডার ---------- */
+function order(id){
+ if(!U)return login();
+ const p=LIST.find(x=>x.id===id);
+ if(p.uid===U.uid)return toast("নিজের লিস্টিং নিজে কেনা যায় না",1);
+ modal("অর্ডার করুন",`<form class="f" oninput="calc('${id}')" onsubmit="placeOrder(event,'${id}')">
+ <div><b>${esc(p.name)}</b> · ${bn(p.price)} ৳/কেজি<br><span class="m">${esc(p.district)}, ${esc(p.upazila)} · বিক্রেতা: ${esc(p.seller)}${p.phone?" · "+esc(p.phone):""}</span></div>
+ <label>পরিমাণ (কেজি, সর্বোচ্চ ${bn(p.qty)})<input name="qty" type="number" min="1" max="${p.qty}" value="1" required></label>
+ <label>আপনার নাম<input name="name" value="${esc(U.displayName)}" required></label>
+ <label>মোবাইল নম্বর<input name="phone" required inputmode="tel"></label>
+ <label>পুরো ঠিকানা<input name="address" required maxlength="200" placeholder="গ্রাম/এলাকা, উপজেলা, জেলা"></label>
+ <div class="sum" id="sum"></div>
+ <div class="m">পেমেন্ট: ক্যাশ অন ডেলিভারি। সবজি হাতে পেয়ে টাকা দিন।</div>
+ <button class="btn g">অর্ডার নিশ্চিত করুন</button></form>`);
+ calc(id);
+}
+function calc(id){
+ const p=LIST.find(x=>x.id===id),q=+document.querySelector("[name=qty]").value||0,s=p.price*q,c=s*SET.commission/100;
+ $("#sum").innerHTML=`<div><span>সবজির দাম</span><span>${bn(s)} ৳</span></div><div><span>সার্ভিস চার্জ (${bn(SET.commission)}%)</span><span>${bn(c)} ৳</span></div><div><span>ডেলিভারি চার্জ</span><span>${bn(SET.delivery)} ৳</span></div><div><span>পেমেন্ট</span><span>ক্যাশ অন ডেলিভারি</span></div><div class="t"><span>মোট</span><span>${bn(s+c+SET.delivery)} ৳</span></div>`;
+}
+async function placeOrder(e,id){
+ e.preventDefault();const b=e.target.querySelector("button");b.disabled=true;
+ try{const f=Object.fromEntries(new FormData(e.target));const o=await api("/orders",{method:"POST",body:{...f,listingId:id}});dlg.close();toast("অর্ডার হয়েছে। ক্যাশ অন ডেলিভারিতে মোট "+bn(o.total)+" ৳");load()}
+ catch(x){toast(x.message,1);b.disabled=false}
+}
+async function myOrders(){
+ try{const o=await api("/orders");
+ modal("আমার অর্ডার",`<div class="f">${o.length?o.map(x=>`<div class="card" style="padding:12px"><b>${esc(x.item)}</b> · ${bn(x.qty)} কেজি <span class="bdg" style="float:right">${esc(x.status)}</span><div class="m">${esc(x.addr)}</div><div class="m">মোট ${bn(x.total)} ৳ · ${new Date(x.at).toLocaleDateString("bn-BD")}</div></div>`).join(""):'<div class="empty">এখনো কোনো অর্ডার নেই।</div>'}</div>`)}
+ catch(x){toast(x.message,1)}
+}
+
+/* ---------- অ্যাডমিন ড্যাশবোর্ড (URL নেই, শুধু অ্যাডমিন বাটন থেকে খোলে) ---------- */
+const STS=["নতুন","পাঠানো হয়েছে","ডেলিভারি হয়েছে","বাতিল"];
+async function dash(){
+ try{
+  ORD=await api("/orders");
+  const rev=ORD.filter(x=>x.status!=="বাতিল").reduce((a,x)=>a+x.commission+x.delivery,0);
+  modal("অ্যাডমিন ড্যাশবোর্ড",`<div class="f">
+  <div class="card kv"><div><div class="m">সার্ভিস চার্জ</div><b>${bn(SET.commission)}%</b></div><div><div class="m">ডেলিভারি চার্জ</div><b>${bn(SET.delivery)} ৳</b></div>${pen("editCharges()")}<div style="margin-left:auto"><div class="m">মোট আয় (চার্জ)</div><b>${bn(rev)} ৳</b></div></div>
+  <div class="card tw"><table><thead><tr><th>অর্ডার</th><th>ক্রেতা</th><th>মোট</th><th>অবস্থা</th></tr></thead><tbody>${ORD.length?ORD.map(x=>`<tr><td>${esc(x.item)} (${bn(x.qty)} কেজি)<div class="m">বিক্রেতা: ${esc(x.seller)}</div></td><td>${esc(x.name)}<div class="m">${esc(x.phone)} · ${esc(x.addr)}</div></td><td>${bn(x.total)} ৳</td><td style="white-space:nowrap"><span class="bdg">${esc(x.status)}</span> ${pen("editOrder('"+x.id+"')")}</td></tr>`).join(""):'<tr><td colspan="4" class="empty">এখনো কোনো অর্ডার নেই।</td></tr>'}</tbody></table></div></div>`,true);
+ }catch(x){toast(x.message,1)}
+}
+function editCharges(){modal2("চার্জ সম্পাদনা",`<form class="f" onsubmit="saveCharges(event)"><label>সার্ভিস চার্জ (%)<input name="commission" type="number" min="0" max="100" step="0.5" value="${SET.commission}" required></label><label>ডেলিভারি চার্জ (৳)<input name="delivery" type="number" min="0" value="${SET.delivery}" required></label><button class="btn g">সেভ করুন</button></form>`)}
+async function saveCharges(e){e.preventDefault();try{SET=await api("/settings",{method:"PUT",body:Object.fromEntries(new FormData(e.target))});dlg2.close();toast("সেভ হয়েছে");dash()}catch(x){toast(x.message,1)}}
+function editOrder(id){const o=ORD.find(x=>x.id===id);modal2("অর্ডারের অবস্থা",`<form class="f" onsubmit="saveOrder(event,'${id}')"><label>${esc(o.item)} · ${esc(o.name)}<select name="status">${STS.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select></label><button class="btn g">সেভ করুন</button></form>`)}
+async function saveOrder(e,id){e.preventDefault();try{await api("/orders/"+id,{method:"PATCH",body:Object.fromEntries(new FormData(e.target))});dlg2.close();toast("সেভ হয়েছে");dash()}catch(x){toast(x.message,1)}}
+
+/* ---------- ওয়েবসাইটের লেখা সম্পাদনা ---------- */
+const cf=inner=>`<form class="f" onsubmit="saveContent(event)">${inner}<button class="btn g">সেভ করুন</button></form>`;
+const editBrand=()=>modal2("সাইটের নাম",cf(`<label>নাম<input name="brand" value="${esc(CONTENT.brand)}" maxlength="30" required></label>`));
+const editHero=()=>modal2("মূল লেখা",cf(`<label>শিরোনাম<input name="heroTitle" value="${esc(CONTENT.heroTitle)}" maxlength="120" required></label><label>বিবরণ<textarea name="heroText" maxlength="300" required>${esc(CONTENT.heroText)}</textarea></label>`));
+const editFoot=()=>modal2("নিচের লেখা",cf(`<label>লেখা<input name="footer" value="${esc(CONTENT.footer)}" maxlength="160" required></label>`));
+const editCats=()=>modal2("ক্যাটাগরি",cf(`<label>প্রতি লাইনে একটি ক্যাটাগরি: আগে ইমোজি, তারপর নাম<textarea name="categories" rows="7" required>${Object.entries(CATS).map(([n,e])=>esc(e+" "+n)).join("\n")}</textarea></label>`));
+async function saveContent(e){
+ e.preventDefault();const b=e.target.querySelector("button"),f=Object.fromEntries(new FormData(e.target));
+ if(f.categories!==undefined)f.categories=f.categories.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(\p{Extended_Pictographic}\S*)\s+(.+)$/u);return m?{e:m[1],n:m[2].trim()}:{e:"🛒",n:l}});
+ b.disabled=true;
+ try{CONTENT=await api("/content",{method:"PUT",body:f});setCats(CONTENT.categories);dlg2.close();toast("সেভ হয়েছে");render()}
+ catch(x){toast(x.message,1);b.disabled=false}
+}
+
+/* ---------- লিস্টিং সম্পাদনা ---------- */
+function editList(id){
+ const p=LIST.find(x=>x.id===id),cats=[...new Set([p.cat,...Object.keys(CATS)])];
+ modal2("লিস্টিং সম্পাদনা",`<form class="f" onsubmit="saveList(event,'${id}')">
+ <label>ক্যাটাগরি<select name="cat">${cats.map(c=>`<option ${c===p.cat?"selected":""}>${esc(c)}</option>`).join("")}</select></label>
+ <label>সবজির নাম<input name="name" value="${esc(p.name)}" required maxlength="40"></label>
+ <label>দাম (টাকা প্রতি কেজি)<input name="price" type="number" min="1" step="0.5" value="${p.price}" required></label>
+ <label>পরিমাণ (কেজি)<input name="qty" type="number" min="1" value="${p.qty}" required></label>
+ <label>জেলা<select name="district">${DIST.map(d=>`<option ${d===p.district?"selected":""}>${d}</option>`).join("")}</select></label>
+ <label>উপজেলা<input name="upazila" value="${esc(p.upazila)}" required maxlength="40"></label>
+ <label>ফোন নম্বর<input name="phone" value="${esc(p.phone)}" inputmode="tel"></label>
+ <button class="btn g">সেভ করুন</button><button type="button" class="btn line" onclick="delList('${id}')">লিস্টিং মুছুন</button></form>`);
+}
+async function saveList(e,id){e.preventDefault();try{await api("/listings/"+id,{method:"PUT",body:Object.fromEntries(new FormData(e.target))});dlg2.close();toast("সেভ হয়েছে");load()}catch(x){toast(x.message,1)}}
+async function delList(id){if(!confirm("লিস্টিংটি মুছবেন?"))return;try{await api("/listings/"+id,{method:"DELETE"});dlg2.close();toast("মোছা হয়েছে");load()}catch(x){toast(x.message,1)}}
+
+/* ---------- শুরু ---------- */
+$("#dist").innerHTML='<option value="">সারা বাংলাদেশ</option>'+DIST.map(d=>`<option>${d}</option>`).join("");
+$("#dist").onchange=load;
+$("#upz").oninput=()=>{clearTimeout(tm);tm=setTimeout(load,350)};
+$("#sf").onsubmit=e=>{e.preventDefault();term=$("#q").value.trim();render()};
+$("#q").oninput=e=>{if(!e.target.value){term="";render()}};
+api("/settings").then(s=>SET=s).catch(()=>{});
+api("/content").then(c=>{CONTENT=c;setCats(c.categories);render()}).catch(()=>{});
+load();
+</script>
+</body>
+</html>
